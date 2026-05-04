@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>LAL360 — Causas Objetivas</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f3ee;--bg2:#f0ece4;--white:#fff;
+  --ink:#1e1409;--ink2:#4a3728;--ink3:#8a7060;
+  --amber:#b87020;--amber2:#cc8a30;--amber3:#e0a855;
+  --amberL:#faf3e8;--amberM:#e8d0a0;
+  --terra:#6b3010;--border:#ddd0bc;--border2:#ece5d8;
+  --red:#c0501a;--redBg:#fff5f0;--redBd:#e8c0a8;
+}
+body{font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+
+/* ── LOGIN ── */
+#s-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;
+  background:linear-gradient(150deg,#2c1608 0%,#4a2410 55%,#3a1c0c 100%);position:relative;overflow:hidden}
+#s-login::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 50% at 50% 0%,rgba(184,112,32,.18),transparent 65%);pointer-events:none}
+#s-login::after{content:'LAL';position:absolute;right:-20px;bottom:-40px;font-family:Georgia,serif;font-size:260px;color:rgba(204,138,48,.05);line-height:1;pointer-events:none}
+.lbox{width:100%;max-width:390px;position:relative;z-index:1}
+.lbadge{display:inline-flex;align-items:center;gap:7px;background:rgba(204,138,48,.13);border:1px solid rgba(204,138,48,.28);border-radius:99px;padding:5px 14px;margin-bottom:1rem}
+.ldot{width:5px;height:5px;border-radius:50%;background:var(--amber2)}
+.ltxt{font-size:10px;font-weight:500;color:var(--amber2);letter-spacing:.1em;text-transform:uppercase}
+.ltitle{font-family:Georgia,serif;font-size:52px;color:#f5ede0;letter-spacing:-1.5px;line-height:1;margin-bottom:.3rem;text-align:center}
+.ltitle span{color:var(--amber2)}
+.lsub{font-size:13px;color:rgba(245,237,224,.38);text-align:center;margin-bottom:2rem}
+.lcard{background:rgba(245,237,224,.07);border:1px solid rgba(245,237,224,.12);border-radius:16px;padding:2rem;backdrop-filter:blur(14px)}
+.lcard label{font-size:10.5px;font-weight:500;color:rgba(245,237,224,.45);display:block;margin-bottom:5px;letter-spacing:.06em;text-transform:uppercase}
+.lcard input{width:100%;padding:11px 13px;background:rgba(245,237,224,.07);border:1px solid rgba(245,237,224,.13);border-radius:8px;color:#f5ede0;font-size:14px;font-family:inherit;outline:none;margin-bottom:1rem;box-sizing:border-box;transition:.2s}
+.lcard input:focus{border-color:var(--amber2)}
+.lerr{display:none;padding:9px 12px;background:rgba(180,60,30,.2);border:1px solid rgba(220,100,60,.3);border-radius:8px;font-size:12.5px;color:#f0b090;text-align:center;margin-bottom:1rem}
+.lerr.show{display:block}
+.lfoot{text-align:center;margin-top:1.1rem;font-size:11px;color:rgba(245,237,224,.22)}
+
+/* ── TOPBAR ── */
+#s-app{display:none}
+.topbar{background:linear-gradient(90deg,#2c1608,#4a2410);padding:11px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(30,20,9,.18)}
+.tbrand{font-family:Georgia,serif;font-size:21px;color:#f5ede0;letter-spacing:-.5px}
+.tbrand span{color:var(--amber2)}
+.tsub{font-size:10.5px;color:rgba(245,237,224,.38);margin-top:1px}
+.btn-out{font-size:11px;padding:5px 14px;background:rgba(245,237,224,.09);border:1px solid rgba(245,237,224,.14);border-radius:99px;color:rgba(245,237,224,.5);cursor:pointer;font-family:inherit;transition:.15s}
+.btn-out:hover{color:var(--amber2);border-color:rgba(204,138,48,.4)}
+
+/* ── LAYOUT ── */
+.main{max-width:760px;margin:0 auto;padding:28px 24px}
+.card{background:var(--white);border:1px solid var(--border2);border-radius:12px;padding:20px 24px;margin-bottom:12px;box-shadow:0 2px 14px rgba(30,20,9,.07)}
+
+/* ── FORMS ── */
+input[type=text],input[type=password],select,textarea{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--ink);font-family:inherit;background:var(--bg2);outline:none;box-sizing:border-box;transition:.15s}
+input[type=text]:focus,select:focus,textarea:focus{border-color:var(--amber);background:var(--white)}
+textarea{resize:vertical;line-height:1.6}
+label.lbl{display:block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--ink3);margin-bottom:5px;margin-top:12px}
+label.lbl:first-child{margin-top:0}
+
+/* ── BUTTONS ── */
+.btn-amber{background:linear-gradient(135deg,var(--amber),var(--amber2));color:var(--ink);border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.btn-amber:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 16px rgba(184,112,32,.25)}
+.btn-amber:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-ghost{background:transparent;border:1.5px solid var(--border);border-radius:8px;padding:9px 18px;font-size:12px;color:var(--ink3);cursor:pointer;font-family:inherit;transition:.15s}
+.btn-ghost:hover{border-color:var(--amber3);color:var(--ink)}
+.btn-outline-amber{background:transparent;border:1.5px solid var(--amber);border-radius:8px;padding:9px 18px;font-size:12px;color:var(--amber);cursor:pointer;font-family:inherit;transition:.15s}
+.btn-outline-amber:hover{background:var(--amberL)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+
+/* ── SELECCIÓN MODALIDAD ── */
+.sel-hero{text-align:center;margin-bottom:32px}
+.sel-hero .badge{display:inline-flex;align-items:center;gap:6px;background:var(--amberL);border:1px solid var(--amberM);border-radius:99px;padding:4px 14px;margin-bottom:10px;font-size:10px;font-weight:600;color:var(--amber);letter-spacing:.15em;text-transform:uppercase}
+.sel-hero h1{font-family:Georgia,serif;font-size:32px;color:var(--ink);letter-spacing:-.5px;margin-bottom:10px;line-height:1.2}
+.sel-hero h1 span{color:var(--amber)}
+.sel-hero p{font-size:14px;color:var(--ink3);max-width:480px;margin:0 auto;line-height:1.7}
+.sel-pills{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:16px;flex-wrap:wrap}
+.sel-pill{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink3)}
+.sel-pill-dot{width:6px;height:6px;border-radius:50%;background:var(--amber2);flex-shrink:0}
+.sep{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sep-line{flex:1;height:1px;background:var(--border2)}
+.sep-txt{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--ink3);white-space:nowrap}
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.mod-card{background:var(--white);border:1.5px solid var(--border2);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font-family:inherit;transition:all .18s;box-shadow:0 1px 4px rgba(30,20,9,.06)}
+.mod-card:hover{background:linear-gradient(135deg,var(--amberL),#fff8ec);border-color:var(--amber);transform:translateY(-2px);box-shadow:0 6px 24px rgba(184,112,32,.16)}
+.mod-card .mc-name{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;line-height:1.3}
+.mod-card:hover .mc-name{color:var(--terra)}
+.mod-card .mc-desc{font-size:11.5px;color:var(--ink3);line-height:1.55;margin-bottom:10px}
+.mod-card .mc-ejs{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.mod-card .mc-ej{font-size:10.5px;color:var(--ink2);display:flex;align-items:flex-start;gap:5px}
+.mod-card .mc-ej-dot{color:var(--amber2);font-weight:700;flex-shrink:0}
+.mod-card .mc-foot{border-top:1px solid var(--border2);padding-top:8px;display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.mod-card:hover .mc-foot{border-color:var(--amberM)}
+.mod-card .mc-base{font-size:10px;color:var(--ink3)}
+.mod-card .mc-plazo{font-size:10px;font-weight:600;color:var(--ink3)}
+.mod-card:hover .mc-plazo{color:var(--amber)}
+.nivel-badge{display:inline-block;font-size:10px;font-weight:700;border-radius:99px;padding:2px 8px;flex-shrink:0}
+.btn-asistente{width:100%;padding:20px 24px;background:linear-gradient(135deg,#2c1608,#4a2410);border:1px solid rgba(204,138,48,.3);border-radius:10px;cursor:pointer;font-family:inherit;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:.18s}
+.btn-asistente:hover{border-color:rgba(204,138,48,.7);box-shadow:0 4px 20px rgba(184,112,32,.2)}
+.ba-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--amber2);margin-bottom:5px}
+.ba-title{font-size:15px;font-weight:700;color:#f5ede0;margin-bottom:4px}
+.ba-sub{font-size:12px;color:rgba(245,237,224,.45);line-height:1.5}
+.ba-btn{flex-shrink:0;background:rgba(204,138,48,.15);border:1px solid rgba(204,138,48,.3);border-radius:8px;padding:10px 18px;color:var(--amber2);font-size:12px;font-weight:700;white-space:nowrap}
+.sel-footer{text-align:center;font-size:10.5px;color:var(--ink3);margin-top:20px}
+
+/* ── INFO MOD BADGE ── */
+.info-mod{border-radius:10px;padding:12px 18px;margin-bottom:14px}
+.im-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px}
+.im-name{font-size:16px;font-weight:700;margin-bottom:2px}
+.im-base{font-size:12px;margin-bottom:1px}
+.im-plazo{font-size:11px}
+
+/* ── BREADCRUMB ── */
+.bc{font-size:11px;color:var(--ink3);margin-bottom:14px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.bc-link{cursor:pointer;color:var(--amber);text-decoration:underline}
+.bc-sep{color:var(--amber2)}
+
+/* ── SECCIÓN FORMULARIO ── */
+.sec-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--ink3);margin-bottom:14px}
+.sec-div{border:none;border-top:1px solid var(--border2);margin:16px 0}
+.opt-btn{display:block;width:100%;text-align:left;background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;padding:13px 16px;margin-bottom:8px;cursor:pointer;font-size:13px;color:var(--ink);font-family:inherit;transition:all .15s}
+.opt-btn:hover,.opt-btn.sel{background:var(--amberL);border-color:var(--amber);color:var(--terra)}
+.opt-btn.sel{box-shadow:0 0 0 3px rgba(184,112,32,.1)}
+.opt-btn .ob-name{font-weight:700}
+.opt-btn .ob-desc{color:var(--ink3);font-size:12px;display:block;margin-top:2px}
+.toggle-row{display:flex;gap:8px;margin-top:4px}
+.toggle-btn{flex:1;padding:10px;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit;border:1.5px solid var(--border);background:var(--bg2);color:var(--ink3);font-weight:400;transition:all .15s}
+.toggle-btn.yes{border-color:var(--amber);background:var(--amberL);color:var(--terra);font-weight:700}
+.toggle-btn.no{border-color:var(--red);background:var(--redBg);color:var(--red);font-weight:700}
+.fn-row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.fn-row input{flex:1}
+.fn-std{background:var(--amberL)!important;border-color:var(--amberM)!important}
+.fn-empty{font-size:12px;color:var(--ink3);font-style:italic;margin-bottom:8px}
+.fn-hint{font-size:11px;color:var(--ink3);font-style:italic;margin-top:4px;margin-bottom:8px}
+.btn-del{background:var(--redBg);color:var(--red);border:1px solid var(--redBd);border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;font-family:inherit}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{font-size:12px;font-weight:600;margin-top:8px}
+.msg.ok{color:var(--terra)} .msg.err{color:var(--red)}
+.res-box{background:var(--white);border:1px solid var(--border2);border-radius:12px;padding:22px;font-size:13px;line-height:2;color:var(--ink);margin-bottom:14px;white-space:pre-wrap;box-shadow:0 2px 14px rgba(30,20,9,.07)}
+.err-card{border-left:4px solid var(--red)}
+
+/* ── DIAGNÓSTICO ── */
+.diag-badge{display:inline-flex;align-items:center;gap:7px;background:var(--amberL);border:1px solid var(--amberM);border-radius:99px;padding:4px 14px;margin-bottom:10px;font-size:10.5px;color:var(--amber);font-weight:500}
+.diag-h2{font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:6px}
+.diag-p{font-size:13px;color:var(--ink3)}
+.diag-opt{display:block;width:100%;text-align:left;background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;padding:13px 16px;margin-bottom:8px;cursor:pointer;font-size:13px;color:var(--ink);font-family:inherit;transition:all .15s}
+.diag-opt:hover{border-color:var(--amber3);background:var(--amberL)}
+.diag-letra{color:var(--amber2);font-weight:700;margin-right:8px}
+
+@media(max-width:600px){.mod-grid{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.mod-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="s-login">
+  <div class="lbox">
+    <div style="text-align:center;margin-bottom:2rem">
+      <div class="lbadge"><div class="ldot"></div><span class="ltxt">Causas Objetivas · D.Leg. 728</span></div>
+      <h1 class="ltitle">LAL<span>360</span></h1>
+      <p class="lsub">Plataforma de Gestión Laboral</p>
+    </div>
+    <div class="lcard">
+      <label>Código de acceso</label>
+      <input type="password" id="pwd" placeholder="••••••••">
+      <div class="lerr" id="lerr">Código incorrecto. Inténtalo de nuevo.</div>
+      <button class="btn-amber" style="width:100%;padding:12px;font-size:14px" onclick="doLogin()">Ingresar</button>
+    </div>
+    <div class="lfoot">Acceso restringido · LAL360</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="s-app">
+  <div class="topbar">
+    <div>
+      <div class="tbrand">LAL<span>360</span></div>
+      <div class="tsub">Generador de Causas Objetivas · D.Leg. 728</div>
+    </div>
+    <button class="btn-out" onclick="goHome()">Inicio</button>
+  </div>
+  <div class="main" id="root"></div>
+</div>
+
+<script>
+/* ══ DATOS ══════════════════════════════════════════════════════ */
+var PASS = 'LAL360*';
+
+var MOD = {
+  indeterminado:     {nombre:'Plazo indeterminado',          base:'Art. 4 D.Leg. 728',  plazo:'Sin fecha de término',      nivel:'Bajo',
+    desc:'Contratación permanente sin fecha de término. El trabajador goza de plena estabilidad laboral.',
+    ejemplos:['Posición permanente en el equipo','Reemplazo definitivo de una posición','Crecimiento de planilla estable']},
+  nueva_actividad:   {nombre:'Inicio de actividades',        base:'Art. 57 D.Leg. 728', plazo:'Hasta 3 años',             nivel:'Medio',
+    desc:'Para empresas nuevas o que abren una nueva sede, sucursal o unidad de negocio.',
+    ejemplos:['Apertura de nuevo almacén','Nueva sede operativa','Lanzamiento de nueva línea de servicio']},
+  incremento:        {nombre:'Incremento de actividades',    base:'Art. 57 D.Leg. 728', plazo:'Hasta 3 años',             nivel:'Medio',
+    desc:'Incremento temporal de las actividades regulares ya existentes de la empresa, que no puede ser cubierto por el personal permanente.',
+    ejemplos:['Mayor volumen de operaciones de cliente existente','Ingreso de nuevo cliente','Aumento de carga operativa temporal']},
+  suplencia:      {nombre:'Suplencia',                  base:'Art. 61 D.Leg. 728', plazo:'Mientras dure la ausencia', nivel:'Bajo',
+    desc:'Para reemplazar a un trabajador que está temporalmente ausente con vínculo laboral vigente.',
+    ejemplos:['Cobertura de licencia médica','Reemplazo por maternidad','Cobertura de vacaciones']},
+  obra:           {nombre:'Obra o proyecto específico', base:'Art. 63 D.Leg. 728', plazo:'Hasta terminar la obra',    nivel:'Bajo',
+    desc:'Para ejecutar un proyecto, obra o servicio con inicio y fin claramente definidos.',
+    ejemplos:['Proyecto de implementación de ERP','Construcción o remodelación','Campaña comercial definida']},
+  exportacion:    {nombre:'Exportación no tradicional', base:'Art. 60 D.Leg. 728', plazo:'Duración del pedido',       nivel:'Bajo-Medio',
+    desc:'El puesto está directamente ligado a un pedido o contrato de exportación concreto.',
+    ejemplos:['Operario de producción exportable','Control de calidad','Logística de exportación']},
+  reconversion:   {nombre:'Reconversión empresarial',   base:'Art. 59 D.Leg. 728', plazo:'Hasta 2 años',             nivel:'Alto',
+    desc:'Para cubrir necesidades durante un proceso de cambio tecnológico, reorganización o modernización.',
+    ejemplos:['Implementación de nuevo sistema','Automatización de planta','Reorganización de áreas']},
+  mercado:        {nombre:'Necesidades del mercado',    base:'Art. 58 D.Leg. 728', plazo:'Hasta 5 años',             nivel:'Medio',
+    desc:'Cuando la demanda aumentó temporalmente y el equipo actual no puede absorberla.',
+    ejemplos:['Incremento de pedidos por campaña','Nuevo cliente de gran volumen','Pico estacional']}
+};
+
+var NIVEL_C = {
+  'Bajo':       {bg:'#faf3e8',bd:'#e8d0a0',tx:'#6b3010'},
+  'Bajo-Medio': {bg:'#fdf5e0',bd:'#f0d080',tx:'#b87020'},
+  'Medio':      {bg:'#fff3e0',bd:'#f0c070',tx:'#a05010'},
+  'Alto':       {bg:'#fff5f0',bd:'#e8c0a8',tx:'#c0501a'}
+};
+
+var SUB = {
+  nueva_actividad:[
+    {id:'ta',q:'¿Qué describe mejor la situación?',t:'s',ops:['Empresa de nueva creación (menos de 3 años en SUNAT)','Apertura de nueva sucursal o local','Inicio de nueva unidad de negocio']},
+    {id:'da',q:'¿En qué consiste la actividad o servicio que se iniciará?',t:'i',ph:'Describe brevemente la actividad'},
+    {id:'ub',q:'¿En qué ciudad o región se desarrollará?',t:'i',ph:'Ej: Lima, Arequipa, Piura...'}
+  ],
+  incremento:[
+    {id:'mi',q:'¿Cuál es el motivo específico del incremento de actividad?',t:'s',ops:['Incremento de volumen de operaciones de cliente existente','Ingreso de nuevo cliente']},
+    {id:'da',q:'¿En qué consiste la actividad que se incrementa?',t:'i',ph:'Describe la actividad o servicio que genera el incremento'},
+    {id:'ub',q:'¿En qué ciudad o región se desarrollará?',t:'i',ph:'Ej: Lima, Arequipa, Piura...'}
+  ],
+  suplencia:[
+    {id:'ti',q:'Nombre completo del trabajador que está ausente',t:'i',ph:'Apellidos y nombres'},
+    {id:'ms',q:'¿Cuál es el motivo de su ausencia?',t:'s',ops:['Descanso médico','Licencia por maternidad','Licencia por paternidad','Vacaciones anuales','Licencia sin goce de haber','Suspensión por proceso disciplinario']}
+  ],
+  obra:[
+    {id:'np',q:'Nombre del proyecto, obra o servicio',t:'i',ph:'Ej: Implementación de sistema ERP'},
+    {id:'dp',q:'¿En qué consiste?',t:'i',ph:'Describe el alcance y objetivo'}
+  ],
+  exportacion:[
+    {id:'pe',q:'¿Qué producto no tradicional se exporta?',t:'i',ph:'Ej: Espárragos, prendas de vestir...'},
+    {id:'ce',q:'¿A quién o a dónde se exporta?',t:'i',ph:'Ej: Cliente en EE.UU., mercado europeo...'},
+    {id:'ve',q:'¿Cómo se vincula el puesto con la exportación?',t:'s',ops:['Producción directa del bien exportable','Control de calidad del producto','Logística y empaque del producto','Operaciones de planta vinculadas al pedido']}
+  ],
+  reconversion:[
+    {id:'tr',q:'¿Qué tipo de cambio atraviesa la empresa?',t:'s',ops:['Modernización tecnológica (nuevas máquinas o sistemas)','Reorganización interna de áreas o funciones','Ampliación de capacidad con nueva tecnología','Cambio en el modelo de negocio o procesos']},
+    {id:'dr',q:'¿En qué consiste el proceso de cambio?',t:'i',ph:'Ej: Implementación de nuevo ERP...'}
+  ],
+  mercado:[
+    {id:'oi',q:'¿Por qué aumentó la demanda o carga de trabajo?',t:'s',ops:['Mayor volumen de pedidos de un cliente existente','Ingreso de un nuevo cliente','Variación en la demanda por comercio internacional','Mayor carga por problemas en puertos o logística','Cambios en el comportamiento del consumidor','Incremento estacional propio del negocio']},
+    {id:'tm',q:'¿Cuánto tiempo se estima que durará este incremento?',t:'s',ops:['Menos de 6 meses','Entre 6 meses y 1 año','Entre 1 y 3 años','Entre 3 y 5 años']}
+  ]
+};
+
+var PREGUNTAS = [
+  {id:'d1',q:'¿La empresa es nueva o está abriendo una nueva sede?',d:'Considera empresas con menos de 3 años, o que abren sucursal, local o nueva unidad de negocio.',ops:[{t:'Sí, la empresa es nueva o está abriendo una nueva sede',mod:'nueva_actividad'},{t:'No, la empresa ya opera con normalidad',sig:'d2'}]},
+  {id:'d2',q:'¿El trabajador cubrirá a alguien que está ausente temporalmente?',d:'Licencia médica, maternidad, paternidad, vacaciones u otra ausencia con vínculo laboral vigente.',ops:[{t:'Sí, reemplazará a un trabajador que está ausente',mod:'suplencia'},{t:'No, es una posición nueva o adicional',sig:'d3'}]},
+  {id:'d3',q:'¿La contratación está ligada a un proyecto u obra específica?',d:'El trabajo tiene inicio y fin claro, vinculado a la ejecución de un proyecto, obra o servicio.',ops:[{t:'Sí, es para ejecutar un proyecto u obra con fecha de término',mod:'obra'},{t:'No, no está ligada a un proyecto específico',sig:'d4'}]},
+  {id:'d4',q:'¿La empresa exporta productos no tradicionales?',d:'El puesto está directamente vinculado a la producción para un pedido o contrato de exportación.',ops:[{t:'Sí, el puesto está ligado a producción para exportación',mod:'exportacion'},{t:'No aplica',sig:'d5'}]},
+  {id:'d5',q:'¿La empresa está en un proceso de cambio o modernización?',d:'Nuevas tecnologías, reorganización interna o cambio en los procesos productivos.',ops:[{t:'Sí, hay un proceso de modernización o reconversión en marcha',mod:'reconversion'},{t:'No, las operaciones son habituales',sig:'d6'}]},
+  {id:'d6',q:'¿La carga de trabajo aumentó temporalmente por demanda del mercado?',d:'Incremento coyuntural de pedidos, clientes o actividades que supera la capacidad actual.',ops:[{t:'Sí, hay un incremento temporal y comprobable de la demanda',mod:'mercado'},{t:'Ninguna de las anteriores aplica',mod:null}]}
+];
+
+var FIJAS = [
+  'Desarrollar toda su capacidad de trabajo en el desempeño de las labores principales, conexas y complementarias inherentes al puesto.',
+  'Cumplir con las funciones, órdenes e instrucciones del EL EMPLEADOR o sus representantes.'
+];
+
+/* ══ ESTADO ══ */
+var G = {paso:'sel', mod:'', sr:{}, puesto:'', uo:'', gerencia:'', negocio:'', area:'', tpos:'', cli:null, clin:'', fns:[], texto:'', result:'', diagIdx:0, carg:false};
+
+function rst(){G={paso:'sel',mod:'',sr:{},puesto:'',uo:'',gerencia:'',negocio:'',area:'',tpos:'',cli:null,clin:'',fns:[],texto:'',result:'',diagIdx:0,carg:false};}
+
+/* ══ LOGIN ══ */
+function doLogin(){
+  if(document.getElementById('pwd').value===PASS){
+    document.getElementById('s-login').style.display='none';
+    document.getElementById('s-app').style.display='block';
+    render();
+  } else {
+    document.getElementById('lerr').classList.add('show');
+    document.getElementById('pwd').value='';
+    setTimeout(function(){document.getElementById('lerr').classList.remove('show');},3000);
+  }
+}
+document.getElementById('pwd').onkeydown=function(e){if(e.key==='Enter')doLogin();};
+
+function goHome(){rst();render();}
+
+/* ══ GENERADORES ══ */
+function gen1(m,r,p,cl,uo){
+  var c=cl?' para la atención del cliente '+cl:'', u=uo||'[Área]', pt=p||'[Puesto]';
+  var map={
+    nueva_actividad:'EL EMPLEADOR requiere contratar temporalmente a una persona que cubra el puesto de '+pt+', a fin de atender el '+(r.ta||'inicio de nueva actividad').toLowerCase()+', que consiste en '+(r.da||'[descripción]')+c+', en el área de '+u+', con operaciones en '+(r.ub||'[ciudad]')+'. Esta actividad constituye una necesidad operativa específica y temporal, cuya duración está condicionada a la continuidad de las actividades iniciadas a favor de los clientes y áreas de trabajo, y no puede ser cubierta por personal permanente.',
+    incremento: cl
+      ? 'EL EMPLEADOR requiere contratar temporalmente a una persona que cubra el puesto de '+pt+', a fin de atender el incremento temporal de las actividades regulares, que consiste en '+(r.da||'[descripción]')+' para la atención del cliente '+cl+', en el área de '+u+', con operaciones en '+(r.ub||'[ciudad]')+'. Esta actividad constituye una necesidad operativa específica y temporal, cuya duración está condicionada a la continuidad de las actividades iniciadas a favor de los clientes y áreas de trabajo, y no puede ser cubierta por personal permanente.'
+      : 'EL EMPLEADOR requiere contratar temporalmente a una persona que cubra el puesto de '+pt+', a fin de atender el incremento temporal de las actividades regulares, que consiste en '+(r.da||'[descripción]')+', en el área de '+u+', con operaciones en '+(r.ub||'[ciudad]')+'. Esta actividad constituye una necesidad operativa específica y temporal, cuya duración está condicionada a la continuidad de las actividades iniciadas a favor de los clientes y áreas de trabajo, y no puede ser cubierta por personal permanente.',
+    suplencia:'EL EMPLEADOR requiere contratar temporalmente a una persona para que reemplace en todas sus funciones a '+(r.ti||'[titular]')+', en el puesto de '+pt+', adscrito al área de '+u+', quien tiene la relación laboral suspendida por '+(r.ms||'[motivo]').toLowerCase()+'. La existencia y continuidad de esta relación laboral está condicionada al supuesto de suspensión previamente indicado, y se extinguirá al producirse el retorno de '+(r.ti||'[titular]')+' a su puesto de trabajo.',
+    obra:'EL EMPLEADOR requiere contratar temporalmente a una persona para que cubra el puesto de '+pt+', prestando servicios en el área de '+u+c+', a fin de ejecutar las actividades del proyecto denominado "'+(r.np||'[proyecto]')+'", consistente en '+(r.dp||'[descripción]')+'. La existencia y continuidad de esta relación laboral está condicionada a la vigencia y conclusión del referido proyecto, el cual no puede ser atendido por personal permanente.',
+    exportacion:'EL EMPLEADOR requiere contratar temporalmente a una persona que cubra el puesto de '+pt+', adscrito al área de '+u+', para realizar labores directamente vinculadas a la producción exportable de '+(r.pe||'[producto]')+' destinada a '+(r.ce||'[cliente]')+', específicamente en actividades de '+(r.ve||'[vínculo]').toLowerCase()+'. La existencia y continuidad de esta relación laboral está condicionada a la vigencia del pedido o contrato de exportación que la origina.',
+    reconversion:'EL EMPLEADOR requiere contratar temporalmente a una persona que cubra el puesto de '+pt+', con el objetivo de atender el proceso de '+(r.tr||'reconversión empresarial').toLowerCase()+' en el área de '+u+', consistente en '+(r.dr||'[descripción]')+c+'. Este proceso requiere actividades especializadas durante la etapa de transición, por lo que la relación laboral está condicionada a la duración del referido proceso.',
+    mercado:'EL EMPLEADOR requiere contratar temporalmente a una persona que cubra el puesto de '+pt+', adscrito al área de '+u+', debido a un incremento temporal y coyuntural en la demanda originado por '+(r.oi||'[origen]').toLowerCase()+c+'. Este incremento impacta en la estructura operativa de la empresa, requiriendo personal adicional por un periodo estimado de '+(r.tm||'[tiempo]').toLowerCase()+'. La relación laboral se extinguirá al normalizarse las condiciones que la originan.'
+  };
+  return map[m]||'';
+}
+
+function gen2(m,p,uo,gerencia,fns){
+  var info=MOD[m], pt=p||'[Puesto]';
+  /* Garantizar que las 2 funciones estándar siempre estén al final */
+  var base=fns.filter(function(f){return f.trim();});
+  var sinStd=base.filter(function(f){return f!==FIJAS[0]&&f!==FIJAS[1];});
+  var final=sinStd.concat(FIJAS);
+  var fl=final.map(function(f,i){return (i+1)+'. '+f;}).join('\n');
+  return 'Así, por el presente contrato, EL EMPLEADOR contrata a EL TRABAJADOR bajo un Contrato de Trabajo Sujeto a Modalidad en la modalidad de '+info.nombre+' en el puesto de '+pt+', adscrito al área de '+(uo||'[Área]')+' – '+(gerencia||'[Gerencia]')+', a fin de que desarrolle las labores propias y complementarias del puesto indicado, obligándose EL TRABAJADOR a realizar las siguientes funciones:\n'+fl;
+}
+
+function gen3(tp){
+  if(tp!=='confianza'&&tp!=='direccion') return '';
+  return 'En atención a lo anterior, al amparo del artículo 43° del D.S. N° 003-97-TR, T.U.O del Decreto Legislativo N° 728, la posición que usted ocupará en nuestra compañía está calificada como de '+(tp==='confianza'?'CONFIANZA':'DIRECCIÓN')+'.';
+}
+
+function genIndet(p,area,negocio,cli,fns){
+  /* Garantizar funciones estándar al final */
+  var base=fns.filter(function(f){return f.trim();});
+  var sinStd=base.filter(function(f){return f!==FIJAS[0]&&f!==FIJAS[1];});
+  var final=sinStd.concat(FIJAS);
+  var fl=final.map(function(f,i){return (i+1)+'. '+f;}).join('\n');
+  return cli
+    ?'EL EMPLEADOR requiere contratar a una persona a plazo indeterminado para que cubra el puesto de '+(p||'[Puesto]')+' a fin de que desarrolle las labores propias y complementarias del puesto indicado para atender los servicios que le sean requeridos en el área de '+(area||'[Área]')+' vinculado al negocio '+(negocio||'[Negocio]')+', estando a disposición de lo que indique la Empresa para la atención a nuestro cliente '+cli+', ya sea dentro y/o fuera de instalaciones, así como en nuestras otras sedes, obligándose también EL TRABAJADOR a realizar las siguientes funciones:\n'+fl
+    :'EL EMPLEADOR requiere contratar a una persona a plazo indeterminado para que cubra el puesto de '+(p||'[Puesto]')+' a fin de que desarrolle las labores propias y complementarias del puesto indicado para atender los servicios que le sean requeridos en el área de '+(area||'[Área]')+' vinculado al negocio '+(negocio||'[Negocio]')+', estando a disposición de lo que indique la Empresa para la atención a nuestros clientes y áreas de trabajo, ya sea dentro y/o fuera de instalaciones, así como en nuestras otras sedes, obligándose también EL TRABAJADOR a realizar las siguientes funciones:\n'+fl;
+}
+
+/* ══ EXTRACCIÓN IA ══ */
+function extraerFunciones(texto, cb){
+  var prompt='Eres un asistente de RRHH. Del siguiente texto de una descripción de puesto, extrae ÚNICAMENTE las actividades numeradas que aparecen en la sección "PRINCIPALES ACTIVIDADES" (sección III o similar). Devuelve cada actividad en español limpio y en el mismo orden numérico. NO incluyas habilidades, competencias, conocimientos ni experiencia. Responde SOLO con JSON válido sin markdown:\n{"puesto":"nombre exacto del puesto","funciones":["actividad 1","actividad 2",...]}\n\nTexto:\n'+texto.substring(0,6000);
+  fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})})
+  .then(function(r){return r.json();})
+  .then(function(d){
+    var txt=(d.content||[]).map(function(x){return x.text||'';}).join('').replace(/```json|```/g,'').trim();
+    var p=JSON.parse(txt);
+    cb(null,p);
+  })
+  .catch(function(e){cb(e,null);});
+}
+
+/* ══ RENDER ══ */
+function render(){
+  var root=document.getElementById('root');
+  root.innerHTML='';
+  if(G.paso==='sel') pgSel(root);
+  else if(G.paso==='diag') pgDiag(root);
+  else if(G.paso==='form') pgForm(root);
+  else if(G.paso==='indet') pgIndet(root);
+  else if(G.paso==='nomod') pgNoMod(root);
+  else if(G.paso==='res') pgRes(root);
+}
+
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e;}
+function inp(ph,val,cb,extra){var i=document.createElement('input');i.type='text';i.placeholder=ph||'';i.value=val||'';i.style.cssText=extra||'';i.oninput=function(){cb(this.value);};return i;}
+function sel(ops,val,cb){var s=document.createElement('select');s.innerHTML='<option value="">— Selecciona una opción —</option>';ops.forEach(function(o){var op=document.createElement('option');op.value=o;op.textContent=o;if(o===val)op.selected=true;s.appendChild(op);});s.onchange=function(){cb(this.value);};return s;}
+function crumb(items,root){var d=el('div','bc');items.forEach(function(it,i){if(i>0)d.appendChild(el('span','bc-sep','›'));if(it.fn){var a=el('span','bc-link',it.l);a.onclick=it.fn;d.appendChild(a);}else d.appendChild(el('span','',it.l));});root.appendChild(d);}
+function nivelBadge(nivel){var c=NIVEL_C[nivel]||NIVEL_C['Medio'];var s=el('span','nivel-badge',nivel);s.style.cssText='background:'+c.bg+';color:'+c.tx+';border:1px solid '+c.bd;return s;}
+function infoMod(mod,root){var info=MOD[mod],c=NIVEL_C[info.nivel]||NIVEL_C['Medio'];var d=el('div','info-mod');d.style.cssText='background:'+c.bg+';border:1px solid '+c.bd;d.innerHTML='<p class="im-label" style="color:'+c.tx+'">Causa objetiva seleccionada</p><p class="im-name" style="color:'+c.tx+'">'+info.nombre+'</p><p class="im-base" style="color:'+c.tx+'">'+info.base+'</p><p class="im-plazo" style="color:'+c.tx+'">Plazo máximo: '+info.plazo+'</p>';var nb=nivelBadge(info.nivel);d.querySelector('.im-name').appendChild(nb);root.appendChild(d);}
+
+/* ── PÁGINA SELECCIÓN ── */
+function pgSel(root){
+  var w=el('div','');
+
+  // Hero
+  var hero=el('div','sel-hero');
+  hero.innerHTML='<div class="badge" style="display:inline-flex;align-items:center;gap:6px;background:var(--amberL);border:1px solid var(--amberM);border-radius:99px;padding:4px 14px;margin-bottom:10px;font-size:10px;font-weight:700;color:var(--amber);letter-spacing:.15em;text-transform:uppercase"><span style="width:6px;height:6px;border-radius:50%;background:var(--amber2);display:inline-block"></span>D.Leg. 728 · TUO LPCL</div><h1 style="font-family:Georgia,serif;font-size:32px;color:var(--ink);letter-spacing:-.5px;margin-bottom:10px;line-height:1.2">Generador de<br><span style="color:var(--amber)">Causas Objetivas</span></h1><p style="font-size:14px;color:var(--ink3);max-width:480px;margin:0 auto;line-height:1.7">Selecciona la modalidad de contrato y genera la cláusula legal en segundos.</p>';
+  var pills=el('div','sel-pills');
+  ['7 modalidades disponibles','Cláusula lista para usar','Conforme al D.Leg. 728'].forEach(function(t){var p=el('div','sel-pill','<span class="sel-pill-dot"></span>'+t);pills.appendChild(p);});
+  hero.appendChild(pills);
+  w.appendChild(hero);
+
+  // Separador
+  var sep=el('div','sep','<div class="sep-line"></div><span class="sep-txt">Selecciona la modalidad</span><div class="sep-line"></div>');
+  w.appendChild(sep);
+
+  // Grid
+  var grid=el('div','mod-grid');
+  Object.keys(MOD).forEach(function(key){
+    var info=MOD[key];
+    var c=NIVEL_C[info.nivel]||NIVEL_C['Medio'];
+    var btn=el('button','mod-card');
+    btn.innerHTML='<div class="mc-name">'+info.nombre+'</div><div class="mc-desc">'+info.desc+'</div><div class="mc-ejs">'+info.ejemplos.map(function(e){return '<span class="mc-ej"><span class="mc-ej-dot">·</span>'+e+'</span>';}).join('')+'</div><div class="mc-foot"><span class="mc-base">'+info.base+'</span><span class="mc-plazo">'+info.plazo+' →</span></div>';
+    var nb=el('span','nivel-badge',info.nivel);nb.style.cssText='background:'+c.bg+';color:'+c.tx+';border:1px solid '+c.bd+';margin-left:6px;vertical-align:middle';
+    btn.querySelector('.mc-name').appendChild(nb);
+    btn.onclick=function(){G.mod=key;G.paso=(key==='indeterminado'?'indet':'form');render();};
+    grid.appendChild(btn);
+  });
+  w.appendChild(grid);
+
+  // Botón asistente
+  var ba=el('button','btn-asistente');
+  ba.innerHTML='<div><p class="ba-label">¿No sabes qué modalidad usar?</p><p class="ba-title">Usa el asistente de contrato</p><p class="ba-sub">Responde unas preguntas simples y el sistema identifica la causa objetiva correcta.</p></div><div class="ba-btn">Iniciar asistente →</div>';
+  ba.onclick=function(){G.paso='diag';G.diagIdx=0;render();};
+  w.appendChild(ba);
+
+  var footer=el('p','sel-footer','LAL360 · Gestión Laboral · Todos los contratos se generan conforme al D.Leg. 728, TUO LPCL y normas vigentes.');
+  w.appendChild(footer);
+  root.appendChild(w);
+}
+
+/* ── DIAGNÓSTICO ── */
+function pgDiag(root){
+  crumb([{l:'Inicio',fn:function(){rst();render();}},{l:'Asistente de contrato'}],root);
+  var preg=PREGUNTAS[G.diagIdx];
+  var card=el('div','card');
+  var badge=el('div','diag-badge','<span style="width:5px;height:5px;border-radius:50%;background:var(--amber2);display:inline-block;margin-right:4px"></span>Pregunta '+(G.diagIdx+1)+' de '+PREGUNTAS.length);
+  card.appendChild(badge);
+  card.appendChild(el('h2','diag-h2',preg.q));
+  card.appendChild(el('p','diag-p',preg.d));
+  root.appendChild(card);
+
+  var card2=el('div','card');
+  preg.ops.forEach(function(op,i){
+    var btn=el('button','diag-opt','<span class="diag-letra">'+(i===0?'A.':'B.')+'</span>'+op.t);
+    btn.onclick=function(){
+      if(op.mod!==undefined){if(op.mod){G.mod=op.mod;G.paso='form';}else G.paso='nomod';}
+      else{var idx=PREGUNTAS.findIndex(function(p){return p.id===op.sig;});G.diagIdx=idx;}
+      render();
+    };
+    card2.appendChild(btn);
+  });
+  if(G.diagIdx>0){var bk=el('button','btn-ghost','← Pregunta anterior');bk.onclick=function(){G.diagIdx--;render();};bk.style.marginTop='4px';card2.appendChild(bk);}
+  root.appendChild(card2);
+}
+
+/* ── FORMULARIO CAUSAS OBJETIVAS ── */
+function pgForm(root){
+  crumb([{l:'Inicio',fn:function(){rst();render();}},{l:'Detalles del contrato'}],root);
+  infoMod(G.mod,root);
+  var card=el('div','card');
+
+  // SEC 1
+  card.appendChild(el('p','sec-title','1. Información de la situación'));
+  var subs=SUB[G.mod]||[];
+  subs.forEach(function(q){
+    var lbl=el('label','lbl',q.q);card.appendChild(lbl);
+    if(q.t==='s'){card.appendChild(sel(q.ops,G.sr[q.id]||'',function(v){G.sr[q.id]=v;}));}
+    else{card.appendChild(inp(q.ph,G.sr[q.id]||'',function(v){G.sr[q.id]=v;}));}
+    card.appendChild(el('div','','')); // spacer
+  });
+
+  card.appendChild(el('hr','sec-div'));
+
+  // SEC 2 Cliente
+  card.appendChild(el('p','sec-title','2. ¿Hay un cliente asociado?'));
+  var tr=el('div','toggle-row');
+  var bYes=el('button','toggle-btn'+(G.cli===true?' yes':''),'Sí');
+  var bNo =el('button','toggle-btn'+(G.cli===false?' no':''),'No');
+  bYes.onclick=function(){G.cli=true;render();};
+  bNo.onclick=function(){G.cli=false;G.clin='';render();};
+  tr.appendChild(bYes);tr.appendChild(bNo);card.appendChild(tr);
+  if(G.cli===true){
+    var lc=el('label','lbl','Nombre del cliente');lc.style.marginTop='12px';card.appendChild(lc);
+    card.appendChild(inp('Nombre del cliente',G.clin,function(v){G.clin=v;}));
+  }
+
+  card.appendChild(el('hr','sec-div'));
+
+  // SEC 3 Datos
+  card.appendChild(el('p','sec-title','3. Datos del puesto'));
+  [{lbl:'Nombre del puesto',ph:'Ej: Operario de almacén, Analista administrativo',key:'puesto'},
+   {lbl:'Área o unidad organizativa',ph:'Ej: Operaciones, Logística, RRHH',key:'uo'},
+   {lbl:'Gerencia',ph:'Ej: Gerencia de Operaciones',key:'gerencia'}].forEach(function(f){
+    card.appendChild(el('label','lbl',f.lbl));
+    card.appendChild(inp(f.ph,G[f.key],function(v){G[f.key]=v;}));
+  });
+
+  card.appendChild(el('hr','sec-div'));
+
+  // SEC 4 Tipo posición
+  card.appendChild(el('p','sec-title','4. Tipo de posición'));
+  [{v:'regular',l:'Regular',d:'No maneja información confidencial ni toma decisiones de gestión.'},
+   {v:'confianza',l:'Confianza',d:'Accede a información confidencial o representa al empleador.'},
+   {v:'direccion',l:'Dirección',d:'Tiene poder de decisión o dirige un área de la empresa.'}].forEach(function(tp){
+    var b=el('button','opt-btn'+(G.tpos===tp.v?' sel':''),'<span class="ob-name">'+tp.l+'</span><span class="ob-desc">'+tp.d+'</span>');
+    b.onclick=function(){G.tpos=tp.v;render();};card.appendChild(b);
+  });
+
+  card.appendChild(el('hr','sec-div'));
+
+  // SEC 5 Funciones
+  card.appendChild(el('p','sec-title','5. Funciones del puesto'));
+  card.appendChild(el('p','',  '<span style="font-size:12px;color:var(--ink3)">Pega el texto del documento del puesto y presiona Extraer. El sistema identificará automáticamente las actividades del punto III.</span>'));
+  var taLbl=el('label','lbl','Texto del documento');taLbl.style.marginTop='10px';card.appendChild(taLbl);
+  var ta=document.createElement('textarea');ta.rows=5;ta.placeholder='Pega aquí el texto completo del PDF o Word...';ta.value=G.texto;ta.oninput=function(){G.texto=this.value;};card.appendChild(ta);
+
+  var msgEl=el('p','msg','');card.appendChild(msgEl);
+  var btnEx=el('button','btn-amber',G.carg?'⏳ Extrayendo...':'Extraer funciones automáticamente →');
+  btnEx.style.cssText='font-size:12px;padding:8px 18px;margin-top:8px';
+  btnEx.disabled=G.carg;
+  btnEx.onclick=function(){
+    if(!G.texto.trim()||G.carg)return;
+    G.carg=true;msgEl.textContent='⏳ Extrayendo actividades...';msgEl.className='msg';render();
+    extraerFunciones(G.texto,function(err,p){
+      G.carg=false;
+      if(!err&&p&&p.funciones&&p.funciones.length){
+        if(p.puesto&&!G.puesto)G.puesto=p.puesto;
+        G.fns=p.funciones.concat(FIJAS);
+        G.msg='ok:✓ '+p.funciones.length+' actividades extraídas correctamente';
+      } else {
+        G.msg='err:⚠ No se encontraron actividades. Agrégalas manualmente.';
+      }
+      render();
+      setTimeout(function(){G.msg='';render();},4000);
+    });
+  };
+  card.appendChild(btnEx);
+  if(G.msg){var parts=G.msg.split(':');var me=el('p','msg '+parts[0],parts.slice(1).join(':'));card.appendChild(me);}
+
+  // Lista funciones
+  var fnLbl=el('label','lbl','Funciones extraídas');fnLbl.style.marginTop='16px';card.appendChild(fnLbl);
+  var stdStart=G.fns.length-FIJAS.length;
+  if(G.fns.length===0){card.appendChild(el('p','fn-empty','Aún no hay funciones. Extráelas o agrégalas manualmente.'));}
+  G.fns.forEach(function(fn,i){
+    var isStd=i>=stdStart&&stdStart>=0&&G.fns.length>=FIJAS.length;
+    var row=el('div','fn-row');
+    var fi=document.createElement('input');fi.type='text';fi.value=fn;fi.style.cssText='flex:1;'+(isStd?'background:var(--amberL);border-color:var(--amberM)':'');
+    fi.oninput=(function(idx){return function(){G.fns[idx]=this.value;};})(i);
+    var bd=el('button','btn-del','✕');
+    bd.onclick=(function(idx){return function(){G.fns.splice(idx,1);render();};})(i);
+    row.appendChild(fi);row.appendChild(bd);card.appendChild(row);
+  });
+  if(G.fns.length>=FIJAS.length){card.appendChild(el('p','fn-hint','Las funciones en fondo ámbar son estándar y se añaden automáticamente.'));}
+  var btnAdd=el('button','btn-outline-amber','+ Agregar función manualmente');
+  btnAdd.style.cssText='font-size:12px;padding:6px 14px;margin-top:4px';
+  btnAdd.onclick=function(){var std=G.fns.slice(-FIJAS.length),rest=G.fns.slice(0,G.fns.length-FIJAS.length);G.fns=rest.concat(['']).concat(std);render();};
+  card.appendChild(btnAdd);
+  root.appendChild(card);
+
+  // Botones
+  function filled(){
+    var subs=SUB[G.mod]||[];
+    for(var i=0;i<subs.length;i++){if(!(G.sr[subs[i].id]||'').trim())return false;}
+    if(!G.puesto.trim()||!G.uo.trim()||!G.gerencia.trim()||!G.tpos)return false;
+    if(G.cli===null)return false;
+    if(G.cli===true&&!G.clin.trim())return false;
+    return true;
+  }
+  var row=el('div','btn-row');
+  var bk=el('button','btn-ghost','← Volver');bk.onclick=function(){rst();render();};
+  var bg=el('button','btn-amber','Generar cláusula →');
+  bg.disabled=!filled();
+  bg.onclick=function(){
+    if(!filled())return;
+    var cl=G.cli&&G.clin.trim()?G.clin.trim():'';
+    var t1=gen1(G.mod,G.sr,G.puesto,cl,G.uo);
+    var t2=gen2(G.mod,G.puesto,G.uo,G.gerencia,G.fns);
+    var t3=gen3(G.tpos);
+    G.result=[t1,t2,t3].filter(Boolean).join('\n\n');
+    G.paso='res';render();
+  };
+  row.appendChild(bk);row.appendChild(bg);
+  if(!filled()){row.appendChild(el('p','msg err','Completa todos los campos para continuar.'));}
+  root.appendChild(row);
+}
+
+/* ── FORMULARIO PLAZO INDETERMINADO ── */
+function pgIndet(root){
+  crumb([{l:'Inicio',fn:function(){rst();render();}},{l:'Plazo indeterminado'}],root);
+
+  // Badge
+  var badge=el('div','info-mod');
+  badge.style.cssText='background:var(--amberL);border:1px solid var(--amberM);border-radius:10px;padding:12px 18px;margin-bottom:14px';
+  badge.innerHTML='<p class="im-label" style="color:var(--terra)">Modalidad seleccionada</p><p class="im-name" style="color:var(--terra)">Contrato a plazo indeterminado <span class="nivel-badge" style="background:var(--amberL);color:var(--terra);border:1px solid var(--amberM)">Riesgo Bajo</span></p><p class="im-base" style="color:var(--terra)">Art. 4 D.Leg. 728</p><p class="im-plazo" style="color:var(--terra)">Sin fecha de término · Estabilidad laboral plena</p>';
+  root.appendChild(badge);
+
+  var card=el('div','card');
+
+  // Datos
+  card.appendChild(el('p','sec-title','1. Datos del puesto'));
+  card.appendChild(el('label','lbl','Nombre del puesto'));
+  card.appendChild(inp('Ej: Operario de almacén, Analista administrativo',G.puesto,function(v){G.puesto=v;}));
+  var g2=el('div','grid2');g2.style.marginTop='12px';
+  var d1=el('div','');d1.appendChild(el('label','lbl','Área de trabajo'));d1.appendChild(inp('Ej: Operaciones, Logística, RRHH',G.area,function(v){G.area=v;}));
+  var d2=el('div','');d2.appendChild(el('label','lbl','Negocio'));d2.appendChild(inp('Ej: Agencias, Transporte, Logística',G.negocio,function(v){G.negocio=v;}));
+  g2.appendChild(d1);g2.appendChild(d2);card.appendChild(g2);
+
+  card.appendChild(el('hr','sec-div'));
+
+  // Cliente
+  card.appendChild(el('p','sec-title','2. ¿Hay un cliente asociado?'));
+  var tr=el('div','toggle-row');
+  var bYes=el('button','toggle-btn'+(G.cli===true?' yes':''),'Sí, tiene cliente');
+  var bNo =el('button','toggle-btn'+(G.cli===false?' no':''),'No, atención general');
+  bYes.onclick=function(){G.cli=true;render();};
+  bNo.onclick=function(){G.cli=false;G.clin='';render();};
+  tr.appendChild(bYes);tr.appendChild(bNo);card.appendChild(tr);
+  if(G.cli===true){
+    var lc=el('label','lbl','Nombre del cliente');lc.style.marginTop='12px';card.appendChild(lc);
+    card.appendChild(inp('Ingresa el nombre del cliente',G.clin,function(v){G.clin=v;}));
+  }
+
+  card.appendChild(el('hr','sec-div'));
+
+  // Tipo posición
+  card.appendChild(el('p','sec-title','3. Tipo de posición'));
+  [{v:'regular',l:'Regular',d:'No maneja información confidencial ni toma decisiones de gestión.'},
+   {v:'confianza',l:'Confianza',d:'Accede a información confidencial o representa al empleador.'},
+   {v:'direccion',l:'Dirección',d:'Tiene poder de decisión o dirige un área de la empresa.'}].forEach(function(tp){
+    var b=el('button','opt-btn'+(G.tpos===tp.v?' sel':''),'<span class="ob-name">'+tp.l+'</span><span class="ob-desc">'+tp.d+'</span>');
+    b.onclick=function(){G.tpos=tp.v;render();};card.appendChild(b);
+  });
+
+  card.appendChild(el('hr','sec-div'));
+
+  // Funciones
+  card.appendChild(el('p','sec-title','4. Funciones del puesto'));
+  card.appendChild(el('p','','<span style="font-size:12px;color:var(--ink3)">Pega el texto del documento del puesto y presiona Extraer.</span>'));
+  var taLbl=el('label','lbl','Texto del documento');taLbl.style.marginTop='10px';card.appendChild(taLbl);
+  var ta=document.createElement('textarea');ta.rows=5;ta.placeholder='Pega aquí el texto del PDF o Word...';ta.value=G.texto;ta.oninput=function(){G.texto=this.value;};card.appendChild(ta);
+  var msgEl2=el('p','msg','');card.appendChild(msgEl2);
+  var btnEx2=el('button','btn-amber',G.carg?'⏳ Extrayendo...':'Extraer funciones automáticamente →');
+  btnEx2.style.cssText='font-size:12px;padding:8px 18px;margin-top:8px';
+  btnEx2.disabled=G.carg;
+  btnEx2.onclick=function(){
+    if(!G.texto.trim()||G.carg)return;
+    G.carg=true;msgEl2.textContent='⏳ Extrayendo actividades...';render();
+    extraerFunciones(G.texto,function(err,p){
+      G.carg=false;
+      if(!err&&p&&p.funciones&&p.funciones.length){
+        if(p.puesto&&!G.puesto)G.puesto=p.puesto;
+        G.fns=p.funciones.concat(FIJAS);
+        G.msg='ok:✓ '+p.funciones.length+' actividades extraídas';
+      } else {
+        G.msg='err:⚠ No se encontraron actividades. Agrégalas manualmente.';
+      }
+      render();setTimeout(function(){G.msg='';render();},4000);
+    });
+  };
+  card.appendChild(btnEx2);
+  if(G.msg){var pts=G.msg.split(':');card.appendChild(el('p','msg '+pts[0],pts.slice(1).join(':')));}
+
+  var fnLbl=el('label','lbl','Funciones extraídas');fnLbl.style.marginTop='16px';card.appendChild(fnLbl);
+  var stdStart=G.fns.length-FIJAS.length;
+  if(G.fns.length===0){card.appendChild(el('p','fn-empty','Aún no hay funciones. Extráelas o agrégalas manualmente.'));}
+  G.fns.forEach(function(fn,i){
+    var isStd=i>=stdStart&&stdStart>=0&&G.fns.length>=FIJAS.length;
+    var row=el('div','fn-row');
+    var fi=document.createElement('input');fi.type='text';fi.value=fn;fi.style.cssText='flex:1;'+(isStd?'background:var(--amberL);border-color:var(--amberM)':'');
+    fi.oninput=(function(idx){return function(){G.fns[idx]=this.value;};})(i);
+    var bd=el('button','btn-del','✕');bd.onclick=(function(idx){return function(){G.fns.splice(idx,1);render();};})(i);
+    row.appendChild(fi);row.appendChild(bd);card.appendChild(row);
+  });
+  if(G.fns.length>=FIJAS.length){card.appendChild(el('p','fn-hint','Las funciones en fondo ámbar son estándar y se añaden automáticamente.'));}
+  var ba2=el('button','btn-outline-amber','+ Agregar función manualmente');
+  ba2.style.cssText='font-size:12px;padding:6px 14px;margin-top:4px';
+  ba2.onclick=function(){var std=G.fns.slice(-FIJAS.length),rest=G.fns.slice(0,G.fns.length-FIJAS.length);G.fns=rest.concat(['']).concat(std);render();};
+  card.appendChild(ba2);
+  root.appendChild(card);
+
+  function okIndet(){return G.puesto.trim()&&G.area.trim()&&G.negocio.trim()&&G.tpos&&G.cli!==null&&(G.cli===false||G.clin.trim());}
+  var row2=el('div','btn-row');
+  var bk2=el('button','btn-ghost','← Volver');bk2.onclick=function(){rst();render();};
+  var bg2=el('button','btn-amber','Generar cláusula →');
+  bg2.disabled=!okIndet();
+  bg2.onclick=function(){
+    if(!okIndet())return;
+    var cl=G.cli&&G.clin.trim()?G.clin.trim():'';
+    var t=genIndet(G.puesto,G.area,G.negocio,cl,G.fns);
+    var t3=gen3(G.tpos);
+    G.result=t+(t3?'\n\n'+t3:'');
+    G.paso='res';render();
+  };
+  row2.appendChild(bk2);row2.appendChild(bg2);
+  if(!okIndet()){row2.appendChild(el('p','msg err','Completa todos los campos para continuar.'));}
+  root.appendChild(row2);
+}
+
+/* ── NO APLICA ── */
+function pgNoMod(root){
+  crumb([{l:'Inicio',fn:function(){rst();render();}}],root);
+  var card=el('div','card err-card');
+  card.innerHTML='<p style="font-size:15px;font-weight:700;color:var(--red);margin-bottom:8px">No se identificó una causa objetiva aplicable</p><p style="font-size:13px;color:var(--ink3)">Las respuestas indican que la necesidad podría ser permanente. Un contrato a plazo fijo no sería válido bajo el D.Leg. 728. Se recomienda una contratación indefinida o consultar con el área legal.</p>';
+  var b=el('button','btn-amber','← Volver al inicio');b.style.marginTop='14px';b.onclick=function(){rst();render();};card.appendChild(b);
+  root.appendChild(card);
+}
+
+/* ── RESULTADO ── */
+function pgRes(root){
+  crumb([{l:'Inicio',fn:function(){rst();render();}},{l:'Detalles',fn:function(){G.paso=(G.mod==='indeterminado'?'indet':'form');render();}},{l:'Cláusula generada'}],root);
+  var info=MOD[G.mod]||MOD['indeterminado'];
+  var c=NIVEL_C[info.nivel]||NIVEL_C['Bajo'];
+  var head=el('div','card');head.style.borderLeft='4px solid var(--amber2)';
+  head.innerHTML='<div style="display:inline-flex;align-items:center;gap:7px;background:var(--amberL);border:1px solid var(--amberM);border-radius:99px;padding:4px 14px;margin-bottom:10px;font-size:10.5px;color:var(--amber);font-weight:500"><span style="width:5px;height:5px;border-radius:50%;background:var(--amber2);display:inline-block"></span>Cláusula generada</div><h2 style="font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:4px">'+info.nombre+'</h2><p style="font-size:12px;color:var(--ink3)">'+info.base+' · '+info.plazo+'</p>';
+  var nb=el('span','nivel-badge',info.nivel);nb.style.cssText='background:'+c.bg+';color:'+c.tx+';border:1px solid '+c.bd+';margin-left:8px';
+  head.querySelector('p').appendChild(nb);
+  root.appendChild(head);
+
+  var box=el('div','res-box',G.result);root.appendChild(box);
+
+  var row=el('div','btn-row');
+  var bk=el('button','btn-ghost','← Editar datos');
+  bk.onclick=function(){G.paso=(G.mod==='indeterminado'?'indet':'form');render();};
+  var bc=el('button','btn-amber','Copiar cláusula');
+  bc.onclick=function(){
+    navigator.clipboard.writeText(G.result).then(function(){bc.textContent='¡Copiado! ✓';setTimeout(function(){bc.textContent='Copiar cláusula';},2500);});
+  };
+  var bn=el('button','btn-outline-amber','+ Nueva causa');bn.onclick=function(){rst();render();};
+  row.appendChild(bk);row.appendChild(bc);row.appendChild(bn);root.appendChild(row);
+}
+</script>
+</body>
+</html>
